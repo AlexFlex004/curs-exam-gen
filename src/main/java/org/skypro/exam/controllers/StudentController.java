@@ -16,8 +16,6 @@ public class StudentController {
 
     @Autowired
     public StudentController(StudentService studentService) {
-
-
         this.studentService = studentService;
     }
 
@@ -48,15 +46,26 @@ public class StudentController {
     }
 
 
-    @GetMapping("/average-age")
-    public Double getAverageAge() {
-        return studentService.getAverageAge();
-    }
-
-
     @GetMapping("/last")
     public List<Student> getLastFiveStudents() {
         return studentService.getLastFiveStudents();
     }
+
+    @GetMapping("/names-start-with-a")
+    public List<String> getStudentsNamesStartWithA() {
+        return studentService.getNamesStartWithA();
+    }
+
+    @GetMapping("/average-age")
+    public double getAverageAge() {
+        return studentService.getAverageAge();
+    }
+
+    @GetMapping("/sum")
+    public long getSum() {
+        return studentService.getSum();
+    }
+
+
 
 }

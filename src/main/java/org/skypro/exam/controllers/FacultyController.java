@@ -36,4 +36,11 @@ public class FacultyController {
                 .orElse(List.of());
     }
 
+    @GetMapping("/longest-name")
+    public String getLongestFacultyName() {
+        return facultyService.getLongestFacultyName();
+    }
+
+
+
 }

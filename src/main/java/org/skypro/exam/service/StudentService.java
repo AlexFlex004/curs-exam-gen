@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 @Service
 public class StudentService {
@@ -48,12 +49,38 @@ public class StudentService {
         return studentRepository.getStudentsCount();
     }
 
-    public Double getAverageAge() {
-        return studentRepository.getAverageAge();
-    }
-
     public List<Student> getLastFiveStudents() {
         return studentRepository.getLastFiveStudents();
     }
+
+    public List<String> getNamesStartWithA() {
+        return studentRepository.findAll()
+                .stream()
+                .map(Student::getName)
+                .map(String::toUpperCase)
+                .filter(name -> name.startsWith("A"))
+                .sorted()
+                .toList();
+    }
+
+    public double getAverageAge() {
+        return studentRepository.findAll()
+                .stream()
+                .parallel()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0);
+    }
+
+    public long getSum() {
+        return Stream.iterate(1L, a -> a + 1)
+                .limit(1_000_000)
+                .parallel()
+                .reduce(0L, Long::sum);
+    }
+
+
+
+
 
 }
