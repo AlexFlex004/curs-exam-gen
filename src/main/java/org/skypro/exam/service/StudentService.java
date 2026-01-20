@@ -26,6 +26,7 @@ public class StudentService {
     }
 
     public Student saveStudent(Student student) {
+
         return studentRepository.save(student);
     }
 
@@ -78,6 +79,8 @@ public class StudentService {
                 .parallel()
                 .reduce(0L, Long::sum);
     }
+
+
 
 
 
