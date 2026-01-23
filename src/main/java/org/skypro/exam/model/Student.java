@@ -30,6 +30,7 @@ public class Student {
     private Faculty faculty;
 
 
+
     ///Это не нужно, потому что теперь есть Ломбок, но оставлю, на случай, если Ломбок нельзя использовать///
     public Faculty getFaculty() {
         return faculty;

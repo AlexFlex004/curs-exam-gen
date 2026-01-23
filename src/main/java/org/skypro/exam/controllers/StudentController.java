@@ -16,8 +16,6 @@ public class StudentController {
 
     @Autowired
     public StudentController(StudentService studentService) {
-
-
         this.studentService = studentService;
     }
 
@@ -48,15 +46,91 @@ public class StudentController {
     }
 
 
-    @GetMapping("/average-age")
-    public Double getAverageAge() {
-        return studentService.getAverageAge();
-    }
-
-
     @GetMapping("/last")
     public List<Student> getLastFiveStudents() {
         return studentService.getLastFiveStudents();
     }
 
+    @GetMapping("/names-start-with-a")
+    public List<String> getStudentsNamesStartWithA() {
+        return studentService.getNamesStartWithA();
+    }
+
+    @GetMapping("/average-age")
+    public double getAverageAge() {
+        return studentService.getAverageAge();
+    }
+
+    @GetMapping("/sum")
+    public long getSum() {
+        return studentService.getSum();
+    }
+
+
+    @PostMapping
+    public Student createStudent(@RequestBody Student student) {
+        return studentService.saveStudent(student);
+    }
+
+    private final List<String> students = List.of(
+            "Harry Potter",
+            "Hermione Granger",
+            "Ron Weasly",
+            "Draco Malfoy",
+            "Neville Longbottom",
+            "Luna Lovegood"
+    );
+
+
+    @GetMapping("/print-parallel")
+    public void printParallel() {
+
+
+        System.out.println(students.get(0));
+        System.out.println(students.get(1));
+
+
+        Thread thread1 = new Thread(() -> {
+            System.out.println(students.get(2));
+            System.out.println(students.get(3));
+        });
+
+
+        Thread thread2 = new Thread(() -> {
+            System.out.println(students.get(4));
+            System.out.println(students.get(5));
+        });
+
+        thread1.start();
+        thread2.start();
+    }
+
+    @GetMapping("/print-synchronized")
+    public void printSynchronized() {
+
+
+        printName(students.get(0));
+        printName(students.get(1));
+
+
+        Thread thread1 = new Thread(() -> {
+            printName(students.get(2));
+            printName(students.get(3));
+        });
+
+
+        Thread thread2 = new Thread(() -> {
+            printName(students.get(4));
+            printName(students.get(5));
+        });
+
+        thread1.start();
+        thread2.start();
+    }
+
+    private synchronized void printName(String name) {
+        System.out.println(name);
+    }
 }
+
+
